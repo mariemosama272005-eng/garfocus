@@ -1,15 +1,18 @@
+import 'package:dio/dio.dart';
 import 'package:focus_flow/core/networking/apiEndPoint.dart';
 import 'package:focus_flow/core/networking/dio_factory.dart';
+import 'package:focus_flow/core/networking/error_handler.dart';
 import 'package:focus_flow/core/services/local/local_helper.dart';
 import 'package:focus_flow/core/utils/app_constans.dart';
 
-class AuthRepo {
-  static Future<bool> Login({
+class LoginRepo {
+  /// Authenticates user with [email] and [password].
+  static Future<bool> login({
     required String email,
     required String password,
   }) async {
     try {
-      final response = await DioFactory.dio?.post(
+      final response = await DioFactory.dio.post(
         ApiEndpoints.login,
         data: {
           "email": email,
@@ -17,85 +20,75 @@ class AuthRepo {
         },
       );
 
-      if (response?.statusCode == 200) {
-        final data = response?.data;
+      if (response.statusCode == 200 || response.statusCode == 201) {
+        final data = response.data;
 
-        final token = data?["data"]?["token"];
+        // Extract token from various backend formats
+        String? token;
+        if (data is Map) {
+          token = data['token']?.toString() ??
+              data['access_token']?.toString() ??
+              data['data']?['token']?.toString() ??
+              data['data']?['access_token']?.toString() ??
+              data['authorisation']?['token']?.toString();
 
-        if (token == null || token.toString().isEmpty) {
-          return false;
+          // Save user data if returned
+          final userData = data['data']?['user'] ?? data['user'] ?? data['data'];
+          if (userData is Map) {
+            final userName = userData['name']?.toString();
+            final userEmail = userData['email']?.toString();
+            if (userName != null && userName.isNotEmpty) {
+              await LocalHelper.prefs?.setString("user_name", userName);
+            }
+            if (userEmail != null && userEmail.isNotEmpty) {
+              await LocalHelper.prefs?.setString("user_email", userEmail);
+            }
+          }
         }
 
-        await saveToken(token.toString());
+        if (token == null || token.isEmpty) {
+          throw Exception('Login failed: Authentication token was not provided by the server.');
+        }
 
+        await saveToken(token);
+        // Also persist user email
+        await LocalHelper.prefs?.setString("user_email", email);
         return true;
       }
 
-      return false;
+      throw Exception('Login failed. Please check your credentials and try again.');
+    } on DioException catch (e) {
+      throw Exception(DioErrorHandler.handle(e));
     } catch (e) {
-      return false;
+      final msg = e.toString().replaceFirst('Exception: ', '');
+      throw Exception(msg);
     }
   }
-  static Future<bool> Register({
-    required String name,
+
+  /// Alias for backward compatibility
+  static Future<bool> Login({
     required String email,
     required String password,
-    required String passwordConfirmation,
-    required String address,
-    required String city,
-  }) async {
-    try {
-      final response = await DioFactory.dio?.post(
-        ApiEndpoints.register,
-        data: {
-          "name": name,
-          "email": email,
-          "password": password,
-          "password_confirmation": passwordConfirmation,
-         
-        },
-      );
+  }) =>
+      login(email: email, password: password);
 
-      if (response?.statusCode == 200 ||
-          response?.statusCode == 201) {
-        final userData = response?.data?["data"];
-
-        if (userData == null) {
-          return false;
-        }
-
-        final token = userData["token"];
-
-        if (token == null || token.toString().isEmpty) {
-          return false;
-        }
-
-        await saveToken(token.toString());
-
-        await LocalHelper.prefs?.setString(
-          "user_name",
-          userData["name"]?.toString() ?? "",
-        );
-
-        await LocalHelper.prefs?.setString(
-          "user_email",
-          userData["email"]?.toString() ?? "",
-        );
-
-        return true;
-      }
-
-      return false;
-    } catch (e) {
-      return false;
-    }
-  }
-
-  
+  /// Saves auth token in persistent storage
   static Future<void> saveToken(String token) async {
     await LocalHelper.prefs?.setString(
       AppConstans.userToken,
       token,
     );
+  }
+
+  /// Retrieves auth token from persistent storage
+  static String? getToken() {
+    return LocalHelper.getString(AppConstans.userToken);
+  }
+
+  /// Clears user session
+  static Future<void> logout() async {
+    await LocalHelper.prefs?.remove(AppConstans.userToken);
+    await LocalHelper.prefs?.remove("user_name");
+    await LocalHelper.prefs?.remove("user_email");
   }
 }

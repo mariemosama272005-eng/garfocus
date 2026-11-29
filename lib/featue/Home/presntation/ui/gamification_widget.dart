@@ -35,7 +35,7 @@ class GamificationSectionWidget extends StatelessWidget {
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // Study Buddy with animated avatar & context-aware speech bubble
+            
             const StudyBuddyWidget(),
 
             16.verticalSpace,

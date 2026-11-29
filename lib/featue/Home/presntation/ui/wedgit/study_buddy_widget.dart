@@ -40,7 +40,7 @@ class _StudyBuddyWidgetState extends State<StudyBuddyWidget>
       duration: const Duration(milliseconds: 1800),
     );
 
-    // Subtle breathing/floating effect
+
     _breatheAnimation = Tween<double>(begin: 0.0, end: -6.0).animate(
       CurvedAnimation(
         parent: _bounceController,

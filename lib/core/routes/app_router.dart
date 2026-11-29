@@ -5,6 +5,7 @@ import 'package:hive_flutter/hive_flutter.dart';
 import 'package:focus_flow/core/routes/app_routes.dart';
 import 'package:focus_flow/core/services/local/local_helper.dart';
 
+import 'package:focus_flow/featue/Authentication/presntation/cubit/cubit/auth_cubit.dart';
 import 'package:focus_flow/featue/Authentication/presntation/ui/login_screen.dart';
 import 'package:focus_flow/featue/Authentication/presntation/ui/register_screen.dart';
 import 'package:focus_flow/featue/Authentication/presntation/ui/forget_password_screen.dart';
@@ -37,7 +38,7 @@ import 'package:focus_flow/featue/tasks/presentation/ui/task_screen.dart';
 class AppRouter {
   static Route? onGenerateRoute(RouteSettings setting) {
     switch (setting.name) {
-      // ONBOARDING
+      
       case AppRoutes.OnboardingScreen:
         return MaterialPageRoute(
           builder: (_) => BlocProvider<OnBoardingCubit>(
@@ -46,15 +47,21 @@ class AppRouter {
           ),
         );
 
-      // AUTH
+      
       case AppRoutes.loginScreen:
         return MaterialPageRoute(
-          builder: (_) => const LoginScreen(),
+          builder: (_) => BlocProvider<AuthcubitCubit>(
+            create: (_) => AuthcubitCubit(),
+            child: const LoginScreen(),
+          ),
         );
 
       case AppRoutes.registerScreen:
         return MaterialPageRoute(
-          builder: (_) => const RegisterScreen(),
+          builder: (_) => BlocProvider<AuthcubitCubit>(
+            create: (_) => AuthcubitCubit(),
+            child: const RegisterScreen(),
+          ),
         );
 
       case AppRoutes.forgetpassScreen:
@@ -72,7 +79,7 @@ class AppRouter {
           builder: (_) => const CreateNewPasswordScreen(),
         );
 
-      // HOME
+   
       case AppRoutes.homeScreen:
         return MaterialPageRoute(
           builder: (_) => MultiBlocProvider(
@@ -97,7 +104,7 @@ class AppRouter {
           ),
         );
 
-      // ADD TASK
+
       case AppRoutes.addTaskScreen:
         final arguments = setting.arguments;
         TaskModel? task;
@@ -139,19 +146,18 @@ class AppRouter {
           },
         );
 
-      // AI PLAN
+
       case AppRoutes.aiCreatingPlanScreen:
         return MaterialPageRoute(
           builder: (_) => const AiCreatingPlanScreen(),
         );
 
-      // APPEARANCE
+   
       case AppRoutes.apperanceScreen:
         return MaterialPageRoute(
           builder: (_) => const AppearanceScreen(),
         );
 
-      // FOCUS
       case AppRoutes.focusScreen:
         final arguments = setting.arguments;
 
@@ -188,7 +194,7 @@ class AppRouter {
           ),
         );
 
-      // TASK SCREEN
+
       case AppRoutes.taskScreen:
         return MaterialPageRoute(
           builder: (_) => MultiBlocProvider(
@@ -213,7 +219,7 @@ class AppRouter {
           ),
         );
 
-      // BOTTOM NAVBAR
+
       case AppRoutes.bottomNavbarScreen:
         int initialIndex = 0;
         final arguments = setting.arguments;

@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_native_splash/flutter_native_splash.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 
+import 'package:focus_flow/core/networking/dio_factory.dart';
 import 'package:focus_flow/core/services/local/local_helper.dart';
 import 'package:focus_flow/featue/tasks/Data/models/task_model.dart';
 import 'package:focus_flow/focusFlowApp.dart';
@@ -15,6 +16,13 @@ Future<void> main() async {
     await LocalHelper.init().timeout(const Duration(seconds: 3));
   } catch (e) {
     debugPrint('LocalHelper.init error: $e');
+  }
+
+  // Initialize Dio
+  try {
+    DioFactory.init();
+  } catch (e) {
+    debugPrint('DioFactory.init error: $e');
   }
 
   // Initialize Hive safely (skip full init on web if needed)

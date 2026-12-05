@@ -22,6 +22,8 @@ class TaskCardWidget extends StatelessWidget {
 
   Color _getPriorityColor() {
     switch (task.priority) {
+      case TaskPriority.critical:
+        return Colors.red.shade700;
       case TaskPriority.high:
         return Colors.red;
       case TaskPriority.medium:
@@ -33,6 +35,8 @@ class TaskCardWidget extends StatelessWidget {
 
   String _getPriorityName() {
     switch (task.priority) {
+      case TaskPriority.critical:
+        return 'Critical';
       case TaskPriority.high:
         return 'High';
       case TaskPriority.medium:

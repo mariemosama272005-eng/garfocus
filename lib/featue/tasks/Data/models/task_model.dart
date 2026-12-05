@@ -10,6 +10,8 @@ enum TaskPriority {
   medium,
   @HiveField(2)
   high,
+  @HiveField(3)
+  critical,
 }
 
 @HiveType(typeId: 2)

@@ -21,16 +21,24 @@ class TodayProgressWidget extends StatelessWidget {
         final tasks = state.tasks;
         final now = DateTime.now();
 
-        final todayTasks = tasks.where((task) {
-          final date = task.deadlineDate;
-          if (date == null) return false;
-          return date.year == now.year &&
-              date.month == now.month &&
-              date.day == now.day;
+        bool isSameDay(DateTime a, DateTime b) =>
+            a.year == b.year && a.month == b.month && a.day == b.day;
+
+        final completedTodayTasks = tasks.where((task) {
+          final completedAt = task.completedAt;
+          return task.isCompleted &&
+              completedAt != null &&
+              isSameDay(completedAt, now);
         }).toList();
 
-        final completed = todayTasks.where((task) => task.isCompleted).length;
-        final total = todayTasks.length;
+        final relevantTodayTasks = tasks.where((task) {
+          if (!task.isCompleted) return true;
+          final completedAt = task.completedAt;
+          return completedAt != null && isSameDay(completedAt, now);
+        }).toList();
+
+        final completed = completedTodayTasks.length;
+        final total = relevantTodayTasks.length;
         final progress = total == 0 ? 0.0 : completed / total;
 
         return Container(

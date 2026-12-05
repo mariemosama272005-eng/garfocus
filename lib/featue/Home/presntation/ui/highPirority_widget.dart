@@ -21,7 +21,9 @@ class HighPriorityTasksWidget extends StatelessWidget {
         }
 
         final highTasks = state.tasks.where((task) {
-          return task.priority == TaskPriority.high && !task.isCompleted;
+          return (task.priority == TaskPriority.high ||
+                  task.priority == TaskPriority.critical) &&
+              !task.isCompleted;
         }).toList();
 
         return Column(

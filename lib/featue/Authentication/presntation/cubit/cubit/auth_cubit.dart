@@ -36,6 +36,7 @@ class AuthcubitCubit extends Cubit<AuthcubitState> {
   Future<void> register({
     required String name,
     required String email,
+    String? country,
     required String password,
     required String passwordConfirmation,
   }) async {
@@ -45,6 +46,7 @@ class AuthcubitCubit extends Cubit<AuthcubitState> {
       final success = await RegRepo.register(
         name: name,
         email: email,
+        country: country,
         password: password,
         passwordConfirmation: passwordConfirmation,
       );

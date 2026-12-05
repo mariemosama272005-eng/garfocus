@@ -77,6 +77,8 @@ class TaskPriorityAdapter extends TypeAdapter<TaskPriority> {
         return TaskPriority.medium;
       case 2:
         return TaskPriority.high;
+      case 3:
+        return TaskPriority.critical;
       default:
         return TaskPriority.low;
     }
@@ -93,6 +95,9 @@ class TaskPriorityAdapter extends TypeAdapter<TaskPriority> {
         break;
       case TaskPriority.high:
         writer.writeByte(2);
+        break;
+      case TaskPriority.critical:
+        writer.writeByte(3);
         break;
     }
   }

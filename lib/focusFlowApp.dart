@@ -36,7 +36,6 @@ class Focusflowapp extends StatelessWidget {
       ),
     );
   }
-
   ThemeMode _getThemeMode(AppThemeMode mode) {
     switch (mode) {
       case AppThemeMode.light:
@@ -54,7 +53,7 @@ class Focusflowapp extends StatelessWidget {
   //   if (hasOnboarded == 'true') {
   //     return AppRoutes.bottomNavbarScreen;
   //   }
-  //   return AppRoutes.OnboardingScreen;
+  //return AppRoutes.OnboardingScreen;
   // 
   return AppRoutes.bottomNavbarScreen;
   }

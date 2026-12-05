@@ -107,24 +107,31 @@ class _StudyBuddyWidgetState extends State<StudyBuddyWidget>
                 taskState is TaskCubitLoaded ? taskState.tasks : <TaskModel>[];
 
             final now = DateTime.now();
-            final todayTasks = tasks.where((task) {
-              final d = task.deadlineDate;
-              if (d == null) return false;
-              return d.year == now.year &&
-                  d.month == now.month &&
-                  d.day == now.day;
-            }).toList();
+            bool isSameDay(DateTime a, DateTime b) =>
+                a.year == b.year && a.month == b.month && a.day == b.day;
 
-            final completedToday =
-                todayTasks.where((t) => t.isCompleted).length;
+            final completedToday = tasks.where((t) {
+              final completedAt = t.completedAt;
+              return t.isCompleted &&
+                  completedAt != null &&
+                  isSameDay(completedAt, now);
+            }).length;
+            final totalToday = tasks.where((t) {
+              if (!t.isCompleted) return true;
+              final completedAt = t.completedAt;
+              return completedAt != null && isSameDay(completedAt, now);
+            }).length;
             final highPriorityCount = tasks
-                .where((t) => t.priority == TaskPriority.high && !t.isCompleted)
+                .where((t) =>
+                    (t.priority == TaskPriority.high ||
+                        t.priority == TaskPriority.critical) &&
+                    !t.isCompleted)
                 .length;
 
             final messages = SupportiveMessagesProvider.getMessagesForContext(
               gamification: gamification,
               completedTasksToday: completedToday,
-              totalTasksToday: todayTasks.length,
+              totalTasksToday: totalToday,
               highPriorityCount: highPriorityCount,
             );
 

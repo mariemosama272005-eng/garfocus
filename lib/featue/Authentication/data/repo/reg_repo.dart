@@ -10,6 +10,7 @@ class RegRepo {
   static Future<bool> register({
     required String name,
     required String email,
+    String? country,
     required String password,
     required String passwordConfirmation,
   }) async {
@@ -19,6 +20,7 @@ class RegRepo {
         data: {
           "name": name,
           "email": email,
+          if (country != null && country.isNotEmpty) "country": country,
           "password": password,
           "password_confirmation": passwordConfirmation,
         },
@@ -49,6 +51,10 @@ class RegRepo {
         } else {
           await LocalHelper.prefs?.setString("user_name", name);
           await LocalHelper.prefs?.setString("user_email", email);
+        }
+
+        if (country != null && country.isNotEmpty) {
+          await LocalHelper.prefs?.setString("user_country", country);
         }
 
         // If a token was returned, save it

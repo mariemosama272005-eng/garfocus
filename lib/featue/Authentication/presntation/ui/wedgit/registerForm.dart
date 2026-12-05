@@ -5,6 +5,7 @@ import 'package:focus_flow/core/routes/app_routes.dart';
 import 'package:focus_flow/core/shared_wedgits/costumButton_wedgit.dart';
 import 'package:focus_flow/core/shared_wedgits/textForm_wedgit.dart';
 import 'package:focus_flow/core/themes/app_colors.dart';
+import 'package:focus_flow/core/themes/app_textStyle.dart';
 import 'package:focus_flow/core/utils/app_validator.dart';
 import 'package:focus_flow/featue/Authentication/presntation/cubit/cubit/auth_cubit.dart';
 
@@ -21,7 +22,23 @@ class _RegisterFormState extends State<RegisterForm> {
   final emailController = TextEditingController();
   final passController = TextEditingController();
   final confirmPassController = TextEditingController();
+  String? selectedCountry;
   bool _isLoadingDialogShowing = false;
+
+  static const List<String> _countries = [
+    'Egypt',
+    'Saudi Arabia',
+    'United Arab Emirates',
+    'Kuwait',
+    'Qatar',
+    'Jordan',
+    'Morocco',
+    'United States',
+    'United Kingdom',
+    'Canada',
+    'Germany',
+    'France',
+  ];
 
   @override
   void dispose() {
@@ -156,6 +173,61 @@ class _RegisterFormState extends State<RegisterForm> {
             ),
             15.verticalSpace,
 
+            DropdownButtonFormField<String>(
+              initialValue: selectedCountry,
+              isExpanded: true,
+              dropdownColor: Theme.of(context).cardColor,
+              style: TextStyle(
+                color: Theme.of(context).colorScheme.onSurface,
+                fontSize: 16.sp,
+              ),
+              decoration: InputDecoration(
+                fillColor: Theme.of(context).cardColor,
+                filled: true,
+                hintText: "Select your country",
+                hintStyle: AppTextstyle.hintTextStyle(context),
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(8.r),
+                  borderSide: BorderSide(
+                    color: Theme.of(context).colorScheme.outline,
+                  ),
+                ),
+                enabledBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(8.r),
+                  borderSide: BorderSide(
+                    color: Theme.of(context).colorScheme.outline,
+                  ),
+                ),
+                focusedBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(8.r),
+                  borderSide: BorderSide(
+                    color: Theme.of(context).colorScheme.primary,
+                    width: 1.5,
+                  ),
+                ),
+              ),
+              items: _countries
+                  .map(
+                    (country) => DropdownMenuItem<String>(
+                      value: country,
+                      child: Text(country),
+                    ),
+                  )
+                  .toList(),
+              onChanged: (value) {
+                setState(() {
+                  selectedCountry = value;
+                });
+              },
+              validator: (value) {
+                if (value == null || value.isEmpty) {
+                  return "Country is required";
+                }
+                return null;
+              },
+            ),
+            15.verticalSpace,
+
             TextformWedgit(
               controller: passController,
               hintT: "Enter your password",
@@ -201,6 +273,7 @@ class _RegisterFormState extends State<RegisterForm> {
                             context.read<AuthcubitCubit>().register(
                                   name: nameController.text.trim(),
                                   email: emailController.text.trim(),
+                                  country: selectedCountry,
                                   password: passController.text,
                                   passwordConfirmation:
                                       confirmPassController.text,

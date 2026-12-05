@@ -77,17 +77,34 @@ class HighPriorityTaskItem extends StatelessWidget {
                 vertical: 6.h,
               ),
               decoration: BoxDecoration(
-                color: const Color(0xFFFFE2E2),
+                color: task.priority == TaskPriority.critical
+                    ? Colors.red.shade700.withValues(alpha: 0.14)
+                    : const Color(0xFFFFE2E2),
                 borderRadius: BorderRadius.circular(10.r),
               ),
-              child: Text(
-                'High',
-                maxLines: 1,
-                style: TextStyle(
-                  color: Colors.red,
-                  fontSize: 12.sp,
-                  fontWeight: FontWeight.bold,
-                ),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  if (task.priority == TaskPriority.critical) ...[
+                    Icon(
+                      Icons.fire_extinguisher,
+                      size: 13.sp,
+                      color: Colors.red.shade700,
+                    ),
+                    4.horizontalSpace,
+                  ],
+                  Text(
+                    task.priority == TaskPriority.critical ? 'Critical' : 'High',
+                    maxLines: 1,
+                    style: TextStyle(
+                      color: task.priority == TaskPriority.critical
+                          ? Colors.red.shade700
+                          : Colors.red,
+                      fontSize: 12.sp,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                ],
               ),
             ),
           ],

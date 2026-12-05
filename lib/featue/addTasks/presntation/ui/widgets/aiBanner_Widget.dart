@@ -4,7 +4,12 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:focus_flow/core/themes/app_textStyle.dart';
 
 class AiBannerWidget extends StatelessWidget {
-  const AiBannerWidget({super.key});
+  final String text;
+
+  const AiBannerWidget({
+    super.key,
+    this.text = 'Let AI help you create the best plan',
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -25,7 +30,7 @@ class AiBannerWidget extends StatelessWidget {
           SizedBox(width: 10.w),
           Expanded(
             child: Text(
-              'Let AI help you create the best plan',
+              text,
               style: AppTextstyle.hintTextStyle(context),
             ),
           ),

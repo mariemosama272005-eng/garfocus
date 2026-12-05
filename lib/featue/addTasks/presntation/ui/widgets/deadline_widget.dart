@@ -1,7 +1,6 @@
-
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-
+import 'package:focus_flow/featue/addTasks/presntation/ui/widgets/optinValue.dart';
 import 'package:focus_flow/featue/addTasks/presntation/ui/widgets/option_widget.dart';
 import 'package:focus_flow/featue/addTasks/presntation/ui/widgets/titleOption_widget.dart';
 
@@ -17,19 +16,23 @@ class DeadlineOptionWidget extends StatelessWidget {
     required this.onTap,
   });
 
-  String getDateText() {
-    if (selectedDate == null) {
-      return 'Set deadline';
+  String _formatDeadline(BuildContext context) {
+    final dateText = selectedDate == null
+        ? 'Set deadline'
+        : '${selectedDate!.day}/${selectedDate!.month}/${selectedDate!.year}';
+
+    if (selectedTime == null) {
+      return dateText;
     }
-    return '${selectedDate!.day}/${selectedDate!.month}/${selectedDate!.year}';
+    return '$dateText - ${selectedTime!.format(context)}';
   }
+
   @override
   Widget build(BuildContext context) {
-    String value = getDateText();
-
-    if (selectedTime != null) {
-      value += ' - ${selectedTime!.format(context)}';
-    }
+    final colorScheme = Theme.of(context).colorScheme;
+    final valueColor = selectedDate != null
+        ? colorScheme.primary
+        : colorScheme.onSurfaceVariant;
 
     return InkWell(
       borderRadius: BorderRadius.circular(10.r),
@@ -40,40 +43,29 @@ class DeadlineOptionWidget extends StatelessWidget {
           vertical: 12.h,
         ),
         decoration: BoxDecoration(
-          border: Border.all(
-            color: Theme.of(context).colorScheme.outline,
-          ),
+          border: Border.all(color: colorScheme.outline),
           borderRadius: BorderRadius.circular(10.r),
         ),
         child: Row(
           children: [
-        
             OptionIconWidget(
               icon: Icons.calendar_today_outlined,
-              color: Theme.of(context).colorScheme.primary,
+              color: colorScheme.primary,
             ),
             13.horizontalSpace,
-            const OptionTitleWidget(
-              title: 'Deadline',
-            ),
+            const OptionTitleWidget(title: 'Deadline'),
             const Spacer(),
-            Text(
-              value,
-              textAlign: TextAlign.end,
+            OptionValueWidget(
+              value: _formatDeadline(context),
+              color: valueColor,
               maxLines: 1,
-              style: TextStyle(
-                fontSize: 15.sp,
-                color: selectedDate != null
-                    ? Theme.of(context).colorScheme.primary
-                    : Theme.of(context).colorScheme.onSurfaceVariant,
-                fontWeight: FontWeight.w500,
-              ),
+              textAlign: TextAlign.end,
             ),
             12.horizontalSpace,
             Icon(
               Icons.arrow_forward_ios,
               size: 15.sp,
-              color: Theme.of(context).colorScheme.primary,
+              color: colorScheme.primary,
             ),
           ],
         ),

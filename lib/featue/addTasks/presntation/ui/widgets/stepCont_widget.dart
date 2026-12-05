@@ -3,7 +3,17 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:focus_flow/featue/addTasks/presntation/ui/widgets/aiStep_widget.dart';
 
 class AiStepsContainerWidget extends StatelessWidget {
-  const AiStepsContainerWidget({super.key});
+  final List<String> steps;
+
+  const AiStepsContainerWidget({
+    super.key,
+    this.steps = const [
+      'Understanding your task',
+      'Choosing the right category',
+      'Setting the best time',
+      'Creating your plan',
+    ],
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -28,12 +38,7 @@ class AiStepsContainerWidget extends StatelessWidget {
         ],
       ),
       child: Column(
-        children: const [
-          AiStep(text: 'Understanding your task'),
-          AiStep(text: 'Choosing the right category'),
-          AiStep(text: 'Setting the best time'),
-          AiStep(text: 'Creating your plan'),
-        ],
+        children: steps.map((step) => AiStep(text: step)).toList(),
       ),
     );
   }

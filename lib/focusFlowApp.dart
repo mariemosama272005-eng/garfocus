@@ -50,10 +50,12 @@ class Focusflowapp extends StatelessWidget {
 
   String _getInitialRoute() {
     // Check if the user has already completed onboarding
-    final hasOnboarded = LocalHelper.getString('hasOnboarded');
-    if (hasOnboarded == 'true') {
-      return AppRoutes.bottomNavbarScreen;
-    }
-    return AppRoutes.OnboardingScreen;
+  //   final hasOnboarded = LocalHelper.getString('hasOnboarded');
+  //   if (hasOnboarded == 'true') {
+  //     return AppRoutes.bottomNavbarScreen;
+  //   }
+  //   return AppRoutes.OnboardingScreen;
+  // 
+  return AppRoutes.bottomNavbarScreen;
   }
 }

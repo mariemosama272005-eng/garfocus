@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:focus_flow/featue/addTasks/presntation/ui/talkToflow_screen.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 
 import 'package:focus_flow/core/routes/app_routes.dart';
@@ -150,6 +151,10 @@ class AppRouter {
       case AppRoutes.aiCreatingPlanScreen:
         return MaterialPageRoute(
           builder: (_) => const AiCreatingPlanScreen(),
+        );
+        case AppRoutes.talkToflowScreen:
+        return MaterialPageRoute(
+          builder: (_) => const TalktoflowScreen(),
         );
 
    

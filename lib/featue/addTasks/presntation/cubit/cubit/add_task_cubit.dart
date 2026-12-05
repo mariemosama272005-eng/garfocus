@@ -56,49 +56,40 @@ class AddTaskCubit extends Cubit<AddTaskState> {
     required String title,
     required String details,
   }) async {
-    if (title.trim().isEmpty) {
+    final trimmedTitle = title.trim();
+    if (trimmedTitle.isEmpty) {
       return false;
-    }
-
-    int? deadlineMinutes;
-    if (deadlineTime != null) {
-      deadlineMinutes = deadlineTime!.hour * 60 + deadlineTime!.minute;
     }
 
     try {
- 
-      final task = oldTask ??
-          TaskModel(
-            title: title.trim(),
-            details: details.trim(),
-            category: category,
-            priority: priority,
-          );
-
-      task
-        ..title = title.trim()
-        ..details = details.trim()
-        ..category = category
-        ..priority = priority
-        ..deadlineDate = deadlineDate
-        ..deadlineMinutes = deadlineMinutes;
-
-      bool result = false;
-      if (oldTask == null) {
-        debugPrint('Calling taskCubit.addTask...');
-        result = await taskCubit.addTask(task);
-        debugPrint('addTask result: $result');
-      } else {
-        debugPrint('Calling taskCubit.updateTask...');
-        result = await taskCubit.updateTask(task);
-        debugPrint('updateTask result: $result');
-      }
-
-      return result;
-    } catch (e, stackTrace) {
-      debugPrint('CRITICAL ERROR in saveTask: $e');
-      debugPrint(stackTrace.toString());
+      final task = _buildTask(trimmedTitle, details.trim());
+      return oldTask == null
+          ? await taskCubit.addTask(task)
+          : await taskCubit.updateTask(task);
+    } catch (_) {
       return false;
     }
+  }
+
+  TaskModel _buildTask(String title, String details) {
+    final deadlineMinutes = deadlineTime != null
+        ? deadlineTime!.hour * 60 + deadlineTime!.minute
+        : null;
+
+    final task = oldTask ??
+        TaskModel(
+          title: title,
+          details: details,
+          category: category,
+          priority: priority,
+        );
+
+    return task
+      ..title = title
+      ..details = details
+      ..category = category
+      ..priority = priority
+      ..deadlineDate = deadlineDate
+      ..deadlineMinutes = deadlineMinutes;
   }
 }

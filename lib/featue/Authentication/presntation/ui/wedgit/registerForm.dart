@@ -128,7 +128,7 @@ class _RegisterFormState extends State<RegisterForm> {
 
           Navigator.pushNamedAndRemoveUntil(
             context,
-            AppRoutes.bottomNavbarScreen,
+            AppRoutes.preferenceScreen,
             (route) => false,
           );
         }

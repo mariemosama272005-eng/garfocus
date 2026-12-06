@@ -53,8 +53,10 @@ class Focusflowapp extends StatelessWidget {
   //   if (hasOnboarded == 'true') {
   //     return AppRoutes.bottomNavbarScreen;
   //   }
-  //return AppRoutes.OnboardingScreen;
+  // return AppRoutes.OnboardingScreen;
+
+ return AppRoutes.preferenceScreen;
   // 
-  return AppRoutes.bottomNavbarScreen;
+ // return AppRoutes.bottomNavbarScreen;
   }
 }

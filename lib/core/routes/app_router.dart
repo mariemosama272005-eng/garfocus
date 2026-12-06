@@ -22,6 +22,8 @@ import 'package:focus_flow/featue/Home/presntation/ui/home_screen.dart';
 
 import 'package:focus_flow/featue/Onboarding/presntation/cubit/cubit/on_boarding_cubit.dart';
 import 'package:focus_flow/featue/Onboarding/presntation/ui/onborading_screen.dart';
+import 'package:focus_flow/featue/preference/presntation/cubit/preference_cubit.dart';
+import 'package:focus_flow/featue/preference/presntation/ui/preference_screen.dart';
 
 import 'package:focus_flow/featue/Settings/presntation/ui/apperance_screen.dart';
 
@@ -62,6 +64,14 @@ class AppRouter {
           builder: (_) => BlocProvider<AuthcubitCubit>(
             create: (_) => AuthcubitCubit(),
             child: const RegisterScreen(),
+          ),
+        );
+
+      case AppRoutes.preferenceScreen:
+        return MaterialPageRoute(
+          builder: (_) => BlocProvider<PreferenceCubit>(
+            create: (_) => PreferenceCubit(),
+            child: const PreferenceScreen(),
           ),
         );
 
